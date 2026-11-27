@@ -8,7 +8,15 @@
 
         settings = {
           init.defaultBranch = "main";
+          credential.helper = "cache";
         };
+
+        includes = [
+          {
+            condition = "gitdir:~/Uni/";
+            path = "~/gitconfig.uni";
+          }
+        ];
       };
 
       home.packages = with pkgs; [

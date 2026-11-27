@@ -10,6 +10,7 @@
         nord
         wakatime
         headsetcontrol
+        distrobox
       ];
 
       home-manager.sharedModules = with inputs.self.modules.homeManager; [
@@ -37,7 +38,7 @@
     {
       imports = with inputs.self.modules.homeManager; [
         discord
-        spotify
+        # spotify
         anki
         {
           home.packages =
@@ -49,6 +50,9 @@
               zed-editor
               prismlauncher
               obsidian
+              qgis
+              mpv
+              opencode
             ]
             ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
               chromium
@@ -56,6 +60,7 @@
               pavucontrol
               easyeffects
               multiviewer-for-f1
+              cider-2
             ];
         }
       ];

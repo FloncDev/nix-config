@@ -15,13 +15,33 @@
           users.users.flonc = {
             hashedPassword = "$y$j9T$D9ygqQDxr4hbRvEMUaJNo.$NWpgsQ/giGjeoC6cVwHciTbT2jrUJDcL2QlMB2nEES3";
             isNormalUser = true;
-            extraGroups = [ "wheel" ];
+            extraGroups = [
+              "wheel"
+              "dialout"
+            ];
           };
 
           environment.systemPackages = with pkgs; [
 
           ];
           # ...
+
+	  services.udev.packages = [
+            (pkgs.writeTextFile {
+              name = "echo-unlock";
+	      text = ''
+		# USB access for the Echos' unlock and install without running the scripts as root.
+		# MediaTek bootrom (0e8d:0003) and preloader (0e8d:2000) are not covered by android-udev; Amazon fastboot/adb partly is:
+		# not the Echo Show 5 2nd gen's adb (1949:01e8, Amazon's id: the second line), nor the Shows' MediaTek fastboot (0bb4:0c01).
+		SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0660", TAG+="uaccess"
+		SUBSYSTEM=="usb", ATTR{idVendor}=="1949", MODE="0660", TAG+="uaccess"
+		SUBSYSTEM=="usb", ATTR{idVendor}=="0bb4", ATTR{idProduct}=="0c01", MODE="0660", TAG+="uaccess"
+		# Keep ModemManager from probing the bootrom's serial port.
+		ATTRS{idVendor}=="0e8d", ENV{ID_MM_DEVICE_IGNORE}="1"
+	      '';
+	      destination = "/etc/udev/rules.d/51-echo-unlock.rules";
+	    })
+	  ];
         };
 
       darwin.flonc = {

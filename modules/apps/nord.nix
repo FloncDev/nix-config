@@ -17,7 +17,7 @@
       nordVpnPkg = pkgs.callPackage (
         {
           autoPatchelfHook,
-          buildFHSEnvChroot,
+          buildFHSEnv,
           dpkg,
           fetchurl,
           lib,
@@ -25,6 +25,7 @@
           sysctl,
           iptables,
           iproute2,
+	  nftables, # Needed for 5.0.x +
           procps,
           cacert,
           libnl, # Needed for 3.9.x +
@@ -34,10 +35,11 @@
           libidn2,
           zlib,
           wireguard-tools,
+	  openresolv
         }:
         let
           pname = "nordvpn";
-          version = "4.6.0";
+          version = "5.2.0";
 
           nordVPNBase = stdenv.mkDerivation {
             inherit pname version;
@@ -45,7 +47,7 @@
             src = fetchurl {
               url = "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${version}_amd64.deb";
               # "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_4.2.3_amd64.deb"
-              hash = "sha256-t+kvgKzjLJY0PK9eg6Edv9+opVrqWUl9WMRIuHDJQuM=";
+	      hash = "sha256-mFBwH1iedC5NksQ+7h8hiCYt23H0DlRT06KteVA9uJs=";
             };
 
             buildInputs = [
@@ -80,7 +82,7 @@
             '';
           };
 
-          nordVPNfhs = buildFHSEnvChroot {
+          nordVPNfhs = buildFHSEnv {
             name = "nordvpnd";
             runScript = "nordvpnd";
 
@@ -90,6 +92,7 @@
               nordVPNBase
               sysctl
               iptables
+	      nftables # Needed for 5.0.x +
               iproute2
               procps
               cacert
@@ -99,6 +102,7 @@
               libidn2
               zlib
               wireguard-tools
+	      openresolv
             ];
           };
         in
@@ -146,6 +150,8 @@
       networking.firewall.checkReversePath = false;
 
       environment.systemPackages = [ nordVpnPkg ];
+
+      services.resolved.enable = true;
 
       users.groups.nordvpn = { };
       users.groups.nordvpn.members = [ "flonc" ];

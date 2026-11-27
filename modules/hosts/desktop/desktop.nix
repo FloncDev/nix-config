@@ -16,7 +16,7 @@
         hyprland
         # lemurs
         sysc
-        noctalia
+        # noctalia
         keyd
 
         flonc
@@ -24,6 +24,7 @@
         catppuccin
         steam
         flatpak
+        discord-ipc-bridge
       ];
 
       boot.kernelParams = [

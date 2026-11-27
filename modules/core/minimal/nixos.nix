@@ -8,9 +8,14 @@
       boot.loader.efi.canTouchEfiVariables = true;
 
       nix.settings = {
-        experimental-features = "nix-command flakes";
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
 
         trusted-users = [ "root" ];
+        substituters = [ "https://cache.nixos.org/" ];
+        substitute = true;
       };
 
       environment.pathsToLink = [

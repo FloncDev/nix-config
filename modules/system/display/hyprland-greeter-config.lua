@@ -1,0 +1,35 @@
+-- Fix monitors
+hl.monitor({
+    output = "DP-3",
+    mode = "2560x1440@165"
+})
+
+hl.monitor({
+    output = "HDMI-A-1",
+    disabled = true,
+})
+
+-- SYSC-Greet Hyprland Lua config for greetd greeter session
+
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+
+hl.config({
+    animations = { enabled = false },
+    decoration = {
+        rounding = 0,
+        blur = { enabled = false },
+        shadow = { enabled = false },
+    },
+    general = { gaps_in = 0, gaps_out = 0, border_size = 0 },
+    input = { kb_layout = "us", repeat_delay = 400, repeat_rate = 40 },
+    misc = { disable_hyprland_logo = true },
+})
+
+hl.window_rule({ match = { class = "kitty" }, rounding = 0 })
+
+hl.on("hyprland.start", function()
+    -- Annoyingly this breaks if you update and clean, can be updated by looking at /etc/greetd/hyprland-greeter-config.lua
+    -- Maybe I'll automate sometime in the future but for now its not much of an issue (unless I run out of storage)
+    hl.exec_cmd("cd /var/lib/greeter && env HOME=/var/lib/greeter XDG_CACHE_HOME=/var/lib/greeter/.cache XDG_CONFIG_HOME=/var/lib/greeter/.config XDG_STATE_HOME=/var/lib/greeter/.local/state /nix/store/sffg5hl93ipcpw0d0k13wj818ym1pr72-sysc-greet-1.3.0/bin/sysc-greet --wallpaper-daemon")
+    hl.exec_cmd("cd /var/lib/greeter && env HOME=/var/lib/greeter XDG_CACHE_HOME=/var/lib/greeter/.cache XDG_CONFIG_HOME=/var/lib/greeter/.config XDG_STATE_HOME=/var/lib/greeter/.local/state /nix/store/afvnxnvk3lchq4b0ihmhw93xc7x9q4py-kitty-0.49.2/bin/kitty --start-as=fullscreen --config=/etc/greetd/kitty.conf /nix/store/sffg5hl93ipcpw0d0k13wj818ym1pr72-sysc-greet-1.3.0/bin/sysc-greet && /nix/store/9xw778lhb3b9pah8nizyyh9rxmli12hf-hyprland-0.56.2/bin/hyprctl dispatch 'hl.dsp.exit()'")
+end)

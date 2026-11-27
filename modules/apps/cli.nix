@@ -14,6 +14,13 @@
         };
       };
 
+      # TODO: Look into lorri or alternatives
+      programs.direnv = {
+        enable = true;
+        enableFishIntegration = true;
+        nix-direnv.enable = true;
+      };
+
       home.packages = with pkgs; [
         btop
         wget
@@ -22,10 +29,9 @@
         bat
         jq
         nh
-
-        # TODO: Look into lorri or alternatives
-        direnv
-        nix-direnv
+        zip
+        unzip
+        sshfs
       ];
     };
 }

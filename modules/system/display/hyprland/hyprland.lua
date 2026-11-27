@@ -10,6 +10,7 @@ hl.monitor({
 hl.monitor({
     output = "HDMI-A-1",
     mode = "1920x1080@60",
+    position = "0x0",
     transform = 1,
 })
 
@@ -20,8 +21,10 @@ hl.workspace_rule({
 })
 
 -- hl.bind("mouse:277", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"))
-hl.bind("mouse:277", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleMute | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
-hl.bind("mouse:276", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleDeafen | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
+--hl.bind("mouse:277", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleMute | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
+--hl.bind("mouse:276", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleDeafen | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
+hl.bind("mouse:277", hl.dsp.exec_cmd("echo '\"ToggleMute\"' | nc -N -U /run/user/1000/discord-bridge"))
+hl.bind("mouse:276", hl.dsp.exec_cmd("echo '\"ToggleDeafen\"' | nc -N -U /run/user/1000/discord-bridge"))
 hl.bind("SUPER + escape", hl.dsp.workspace.swap_monitors({ monitor1 = "DP-3", monitor2 = "HDMI-A-1" }))
 
 -- --
@@ -33,8 +36,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar && hyprpaper")
     hl.exec_cmd("easyeffects --service-mode -w")
     hl.exec_cmd("firefox", { workspace = "1 silent" })
-    hl.exec_cmd("vesktop", { workspace = "2 silent" })
-    hl.exec_cmd("spotify", { workspace = "special silent" })
+    hl.exec_cmd("Discord", { workspace = "2 silent" })
+    hl.exec_cmd("cider-2", { workspace = "special silent" })
 end)
 
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
@@ -176,6 +179,9 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
+-- Overwatch keybind
+hl.bind(mod .. " + O", hl.dsp.exec_cmd("steam steam://rungameid/2357570"))
+
 
 hl.layer_rule({
     name = "Fix waybar blur",
@@ -197,7 +203,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { class = "Spotify" },
+    match = { class = "cider" },
     workspace = "special",
 })
 
@@ -214,6 +220,12 @@ hl.window_rule({
 hl.window_rule({
     match = { class = "it.mijorus.smile" },
     float = true,
+})
+
+hl.window_rule({
+    name = "Fix kitty fullscreen",
+    match = { class = "kitty" },
+    fullscreen_state = 0,
 })
 
 hl.workspace_rule({
@@ -236,4 +248,11 @@ hl.window_rule({
         class = "gamescope"
     },
     workspace = "name:games"
+})
+
+hl.window_rule({
+    match = {
+        class = "steam"
+    },
+    workspace = "10"
 })

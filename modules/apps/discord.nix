@@ -2,6 +2,7 @@
 {
   flake-file.inputs = {
     nixcord.url = "github:kaylorben/nixcord";
+    discord-ipc.url = "github:FloncDev/discord-ipc-bridge";
   };
 
   flake.modules.homeManager.discord =
@@ -13,31 +14,9 @@
 
       programs.nixcord = {
         enable = true;
-        vesktop = {
+        discord = {
           enable = true;
-
-          #   package =
-          #     (pkgs.vesktop.override {
-          #       # Ensure your nixpkgs channel has electron_41, or match it to your current pkgs version
-          #       electron_40 = pkgs.electron_41;
-          #     }).overrideAttrs
-          #       (_: rec {
-          #         src = pkgs.fetchFromGitHub {
-          #           owner = "Vencord";
-          #           repo = "Vesktop";
-          #           rev = "797c02bdd0d35063ac76d75cffa77b0790f3a657";
-          #           hash = "sha256-xeeg1U0+1lfJxTZQsY5Y49aM66Qp/1zqVkKSiewSxJk=";
-          #         };
-          #         pnpmDeps = pkgs.fetchPnpmDeps {
-          #           pname = "vesktop";
-          #           version = "1.6.5";
-          #           inherit src;
-          #           patches = [ ];
-          #           pnpm = pkgs.pnpm_10_29_2;
-          #           fetcherVersion = 3;
-          #           hash = "sha256-nOwl/e5lL8UGjwUexm/EiA7cPmWYif9PHwa0vAX5VbM=";
-          #         };
-          #       });
+          vencord.enable = true;
         };
 
         config = {
@@ -51,9 +30,9 @@
             betterRoleContext.enable = true;
             betterSessions.enable = true;
             biggerStreamPreview.enable = true;
-            BlurNSFW.enable = true;
+            blurNsfw.enable = true;
             callTimer.enable = true;
-            ClearURLs.enable = true;
+            clearUrls.enable = true;
             consoleShortcuts.enable = true;
             copyFileContents.enable = true;
             dontRoundMyTimestamps.enable = true;
@@ -81,7 +60,7 @@
             # noScreensharePreview.enable = true;
             notificationVolume.enable = true;
             noUnblockToJump.enable = true;
-            OnePingPerDM.enable = true;
+            onePingPerDm.enable = true;
             openInApp.enable = true;
             platformIndicators.enable = true;
             previewMessage.enable = true;
@@ -108,4 +87,19 @@
         };
       };
     };
+
+  flake.modules.nixos.discord-ipc-bridge = {
+    imports = [
+      inputs.discord-ipc.nixosModules.default
+    ];
+
+    services.discord-ipc-bridge = {
+      enable = true;
+      # TODO: Put into secrets
+      environment = {
+        CLIENT_ID = "1390849365551091752";
+        CLIENT_SECRET = "51ec5N7E4DLGbFOvTLXG--dYZwVtM45p";
+      };
+    };
+  };
 }

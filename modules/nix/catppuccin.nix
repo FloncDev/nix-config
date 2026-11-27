@@ -14,7 +14,9 @@
       {
         catppuccin = {
           enable = true;
+          autoEnable = true;
           flavor = "mocha";
+          nvim.enable = false;
         };
       }
     ];
