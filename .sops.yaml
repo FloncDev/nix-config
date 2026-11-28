@@ -3,7 +3,7 @@ keys:
   - &desktop age1g6n7nyzypfj3t623w6f4s5x0fgyz069v3yyjj5z4xejs3edhe56qpyy764
 
 creation_rules:
-  - path_regex: ^.*$
+  - path_regex: (^|/)secrets/.*
     key_groups:
       - age:
           - *admin

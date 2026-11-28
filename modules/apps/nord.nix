@@ -25,7 +25,7 @@
           sysctl,
           iptables,
           iproute2,
-	  nftables, # Needed for 5.0.x +
+          nftables, # Needed for 5.0.x +
           procps,
           cacert,
           libnl, # Needed for 3.9.x +
@@ -35,7 +35,7 @@
           libidn2,
           zlib,
           wireguard-tools,
-	  openresolv
+          openresolv,
         }:
         let
           pname = "nordvpn";
@@ -47,7 +47,7 @@
             src = fetchurl {
               url = "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${version}_amd64.deb";
               # "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_4.2.3_amd64.deb"
-	      hash = "sha256-mFBwH1iedC5NksQ+7h8hiCYt23H0DlRT06KteVA9uJs=";
+              hash = "sha256-mFBwH1iedC5NksQ+7h8hiCYt23H0DlRT06KteVA9uJs=";
             };
 
             buildInputs = [
@@ -92,7 +92,7 @@
               nordVPNBase
               sysctl
               iptables
-	      nftables # Needed for 5.0.x +
+              nftables # Needed for 5.0.x +
               iproute2
               procps
               cacert
@@ -102,7 +102,7 @@
               libidn2
               zlib
               wireguard-tools
-	      openresolv
+              openresolv
             ];
           };
         in
@@ -147,7 +147,8 @@
       # };
 
       # config = mkIf config.flonc.services.custom.nordvpn.enable {
-      networking.firewall.checkReversePath = false;
+      # TODO: make sure this works
+      networking.firewall.checkReversePath = "loose";
 
       environment.systemPackages = [ nordVpnPkg ];
 

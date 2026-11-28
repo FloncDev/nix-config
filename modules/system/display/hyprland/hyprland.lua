@@ -5,6 +5,7 @@ hl.monitor({
     output = "DP-3",
     mode = "2560x1440@165",
     position = "1080x480",
+    bitdepth = 8,
 })
 
 hl.monitor({
@@ -23,8 +24,8 @@ hl.workspace_rule({
 -- hl.bind("mouse:277", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"))
 --hl.bind("mouse:277", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleMute | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
 --hl.bind("mouse:276", hl.dsp.exec_cmd("bash -c 'echo run-shortcut:toggleDeafen | nc -N -U $XDG_RUNTIME_DIR/vesktop.sock'"))
-hl.bind("mouse:277", hl.dsp.exec_cmd("echo '\"ToggleMute\"' | nc -N -U /run/user/1000/discord-bridge"))
-hl.bind("mouse:276", hl.dsp.exec_cmd("echo '\"ToggleDeafen\"' | nc -N -U /run/user/1000/discord-bridge"))
+hl.bind("mouse:277", hl.dsp.exec_cmd("echo '\"ToggleMute\"' | nc -N -U \"$XDG_RUNTIME_DIR/discord-bridge\""))
+hl.bind("mouse:276", hl.dsp.exec_cmd("echo '\"ToggleDeafen\"' | nc -N -U \"$XDG_RUNTIME_DIR/discord-bridge\""))
 hl.bind("SUPER + escape", hl.dsp.workspace.swap_monitors({ monitor1 = "DP-3", monitor2 = "HDMI-A-1" }))
 
 -- --
@@ -33,7 +34,7 @@ hl.bind("SUPER + escape", hl.dsp.workspace.swap_monitors({ monitor1 = "DP-3", mo
 local terminal = "kitty";
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar && hyprpaper")
+    hl.exec_cmd("waybar")
     hl.exec_cmd("easyeffects --service-mode -w")
     hl.exec_cmd("firefox", { workspace = "1 silent" })
     hl.exec_cmd("Discord", { workspace = "2 silent" })
@@ -107,6 +108,10 @@ hl.config({
     debug = {
         disable_logs = false,
     },
+
+    render = {
+        cm_auto_hdr = 0
+    },
 })
 
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
@@ -163,7 +168,6 @@ hl.bind(mod .. " + P", hl.dsp.window.pin())
 -- Apps
 hl.bind(mod .. " + ALT + F", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + return", hl.dsp.exec_cmd(terminal))
-hl.bind(mod .. " + period", hl.dsp.exec_cmd("smile"))
 
 -- Screenshots
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
@@ -191,13 +195,8 @@ hl.layer_rule({
     },
 })
 
--- hl.window_rule({
---     match = { class = "vesktop" },
---     workspace = "2",
--- })
-
 hl.window_rule({
-    match = { title = "^(Discord)$" },
+    match = { class = "discord" },
     workspace = "2",
     no_initial_focus = true,
 })
@@ -215,11 +214,6 @@ hl.window_rule({
 hl.window_rule({
     match = { content = "video" },
     opacity = 1,
-})
-
-hl.window_rule({
-    match = { class = "it.mijorus.smile" },
-    float = true,
 })
 
 hl.window_rule({

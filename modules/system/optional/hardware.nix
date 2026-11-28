@@ -5,6 +5,8 @@
   flake.modules.nixos.hardware =
     { pkgs, ... }:
     {
+      services.xserver.videoDrivers = [ "nvidia" ];
+
       hardware = {
         graphics = {
           enable = true;

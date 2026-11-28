@@ -9,6 +9,12 @@
       inputs.catppuccin.nixosModules.catppuccin
     ];
 
+    # Enable for nixos aswell
+    catppuccin = {
+      enable = true;
+      autoEnable = true;
+    };
+
     home-manager.sharedModules = [
       inputs.catppuccin.homeModules.catppuccin
       {

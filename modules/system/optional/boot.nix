@@ -14,7 +14,7 @@
 
         kernelPackages = pkgs.linuxPackages_latest;
 
-        kernel.sysctl."kernel.sysrq" = 1;
+        kernel.sysctl."kernel.sysrq" = 176;
 
         blacklistedKernelModules = [ "nouveau" ];
       };

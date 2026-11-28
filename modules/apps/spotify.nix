@@ -1,8 +1,9 @@
 { inputs, ... }:
 {
-  flake-file.inputs = {
-    spicetify-nix.url = "github:gerg-l/spicetify-nix";
-  };
+  # Remove while not using spotify
+  # flake-file.inputs = {
+  #   spicetify-nix.url = "github:gerg-l/spicetify-nix";
+  # };
 
   flake.modules.homeManager.spotify =
     { pkgs, ... }:

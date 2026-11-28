@@ -13,7 +13,7 @@
         enable = true;
 
         settings = {
-          font_family = "JetBrain Mono Nerd Font";
+          font_family = "JetBrainMono Nerd Font";
           font_size = "12.0";
 
           background_opacity = "0.96";

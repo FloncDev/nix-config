@@ -7,8 +7,7 @@
         enable = true;
 
         interactiveShellInit = ''
-          starship init fish | source
-          set -U fish_greeting
+          set -g fish_greeting ""
         '';
 
         shellAbbrs = {

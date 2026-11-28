@@ -44,5 +44,7 @@
           device = "/dev/disk/by-uuid/df7048a5-a4b9-427c-a22d-b95f4f9f9edd";
         }
       ];
+
+      networking.hostName = "desktop";
     };
 }

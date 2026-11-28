@@ -6,7 +6,10 @@
   };
 
   flake.modules.nixos.sysc =
-    { lib, ... }:
+    { lib, pkgs, ... }:
+    let
+      syscPackage = inputs.sysc.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    in
     {
       imports = [
         inputs.sysc.nixosModules.default
@@ -21,9 +24,11 @@
       };
 
       # Use custom config to support monitor setup
-      # environment.etc."greetd/hyprland-greeter-config.conf".source =
-      #   lib.mkForce ./hyprland-greeter-config.conf;
-      environment.etc."greetd/hyprland-greeter-config.lua".source =
-        lib.mkForce ./hyprland-greeter-config.lua;
+      environment.etc."greetd/hyprland-greeter-config.lua".source = lib.mkForce (
+        pkgs.runCommandLocal "hyprland-greeter-config.lua" { } ''
+          cat ${./greeter-monitors.lua} \
+              ${syscPackage}/etc/greetd/hyprland-greeter-config.lua > $out
+        ''
+      );
     };
 }

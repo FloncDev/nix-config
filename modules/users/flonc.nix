@@ -26,29 +26,29 @@
           ];
           # ...
 
-	  services.udev.packages = [
+          services.udev.packages = [
             (pkgs.writeTextFile {
               name = "echo-unlock";
-	      text = ''
-		# USB access for the Echos' unlock and install without running the scripts as root.
-		# MediaTek bootrom (0e8d:0003) and preloader (0e8d:2000) are not covered by android-udev; Amazon fastboot/adb partly is:
-		# not the Echo Show 5 2nd gen's adb (1949:01e8, Amazon's id: the second line), nor the Shows' MediaTek fastboot (0bb4:0c01).
-		SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0660", TAG+="uaccess"
-		SUBSYSTEM=="usb", ATTR{idVendor}=="1949", MODE="0660", TAG+="uaccess"
-		SUBSYSTEM=="usb", ATTR{idVendor}=="0bb4", ATTR{idProduct}=="0c01", MODE="0660", TAG+="uaccess"
-		# Keep ModemManager from probing the bootrom's serial port.
-		ATTRS{idVendor}=="0e8d", ENV{ID_MM_DEVICE_IGNORE}="1"
-	      '';
-	      destination = "/etc/udev/rules.d/51-echo-unlock.rules";
-	    })
-	  ];
+              text = ''
+                		# USB access for the Echos' unlock and install without running the scripts as root.
+                		# MediaTek bootrom (0e8d:0003) and preloader (0e8d:2000) are not covered by android-udev; Amazon fastboot/adb partly is:
+                		# not the Echo Show 5 2nd gen's adb (1949:01e8, Amazon's id: the second line), nor the Shows' MediaTek fastboot (0bb4:0c01).
+                		SUBSYSTEM=="usb", ATTR{idVendor}=="0e8d", MODE="0660", TAG+="uaccess"
+                		SUBSYSTEM=="usb", ATTR{idVendor}=="1949", MODE="0660", TAG+="uaccess"
+                		SUBSYSTEM=="usb", ATTR{idVendor}=="0bb4", ATTR{idProduct}=="0c01", MODE="0660", TAG+="uaccess"
+                		# Keep ModemManager from probing the bootrom's serial port.
+                		ATTRS{idVendor}=="0e8d", ENV{ID_MM_DEVICE_IGNORE}="1"
+                	      '';
+              destination = "/etc/udev/rules.d/51-echo-unlock.rules";
+            })
+          ];
         };
 
       darwin.flonc = {
         # ...
       };
 
-      homeManager.flonc = {
+      homeManager.flonc = { pkgs, ... }: {
         # ...
         imports = with self.modules.homeManager; [
           kitty
@@ -67,7 +67,7 @@
           # signing.key = "C4BB780AFDE394ED";
         };
 
-        xdg.mimeApps = {
+        xdg.mimeApps = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
           defaultApplications = {
             "text/html" = "firefox.desktop";

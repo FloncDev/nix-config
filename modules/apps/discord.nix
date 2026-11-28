@@ -1,8 +1,14 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    nixcord.url = "github:kaylorben/nixcord";
-    discord-ipc.url = "github:FloncDev/discord-ipc-bridge";
+    nixcord = {
+      url = "github:kaylorben/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    discord-ipc = {
+      url = "github:FloncDev/discord-ipc-bridge";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   flake.modules.homeManager.discord =
@@ -41,7 +47,7 @@
             favoriteEmojiFirst.enable = true;
             fixCodeblockGap.enable = true;
             fixSpotifyEmbeds.enable = true;
-            fixYoutubeEmbeds.enable = true;
+            # fixYoutubeEmbeds.enable = true;
             forceOwnerCrown.enable = true;
             #friendsSince.enable = true;
             fullSearchContext.enable = true;
@@ -82,24 +88,29 @@
             voiceMessages.enable = true;
             volumeBooster.enable = true;
             whoReacted.enable = true;
-            youtubeAdblock.enable = true;
+            # youtubeAdblock.enable = true;
           };
         };
       };
     };
 
-  flake.modules.nixos.discord-ipc-bridge = {
+  flake.modules.nixos.discord-ipc-bridge = { config, ... }: {
     imports = [
       inputs.discord-ipc.nixosModules.default
     ];
 
+    sops.templates."discord-ipc.env" = {
+      content = ''
+        CLIENT_ID=${config.sops.placeholder.ipc_client_id}
+        CLIENT_SECRET=${config.sops.placeholder.ipc_client_secret}
+      '';
+      owner = config.users.users.flonc.name;
+      mode = "0400";
+    };
+
     services.discord-ipc-bridge = {
       enable = true;
-      # TODO: Put into secrets
-      environment = {
-        CLIENT_ID = "1390849365551091752";
-        CLIENT_SECRET = "51ec5N7E4DLGbFOvTLXG--dYZwVtM45p";
-      };
+      environmentFile = config.sops.templates."discord-ipc.env".path;
     };
   };
 }

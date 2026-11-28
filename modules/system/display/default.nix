@@ -24,8 +24,6 @@
         xserver = {
           enable = false;
           xkb.layout = "us";
-
-          videoDrivers = [ "nvidia" ];
         };
 
         dbus.enable = true;

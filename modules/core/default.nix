@@ -16,7 +16,13 @@
 
       services.automatic-timezoned.enable = lib.mkDefault true;
       programs.nix-ld.enable = true;
-      virtualisation.docker.enable = true;
+      # Might be better to make this per host?
+      # virtualisation.docker.enable = true;
+      virtualisation.podman = {
+        enable = true;
+        dockerCompat = true;
+        defaultNetwork.settings.dns_enabled = true;
+      };
       i18n.defaultLocale = "en_GB.UTF-8";
     };
 
