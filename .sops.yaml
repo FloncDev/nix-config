@@ -1,6 +1,7 @@
 keys:
-  - &admin age1d6au9j05clhaky870dnw0a27fj3h23ufkm9dyffnxtmphavz3s8sdxlzvx
-  - &desktop age1g6n7nyzypfj3t623w6f4s5x0fgyz069v3yyjj5z4xejs3edhe56qpyy764
+  - &admin    age1d6au9j05clhaky870dnw0a27fj3h23ufkm9dyffnxtmphavz3s8sdxlzvx
+  - &desktop  age1g6n7nyzypfj3t623w6f4s5x0fgyz069v3yyjj5z4xejs3edhe56qpyy764
+  - &denshi   age1tm7ll5vuqtl3pds5fk86uqazdfqkawhlx6y293g63gt8tcyr9uhq2qrgxd
 
 creation_rules:
   - path_regex: (^|/)secrets/.*
@@ -8,3 +9,4 @@ creation_rules:
       - age:
           - *admin
           - *desktop
+          - *denshi

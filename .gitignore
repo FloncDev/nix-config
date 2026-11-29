@@ -4,3 +4,6 @@
 .direnv
 **/result
 **/result-*
+
+# Store for keys while I install denshi
+keys
