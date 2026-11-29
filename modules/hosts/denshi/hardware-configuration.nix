@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.modules.nixos.nixos =
+  flake.modules.nixos.denshi =
     { modulesPath, ... }:
     {
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];

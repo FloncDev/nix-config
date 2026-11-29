@@ -2,7 +2,7 @@
 {
   flake.nixosConfigurations = inputs.self.lib.mkNixos "x86_64-linux" "denshi";
 
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.denshi =
     { pkgs, lib, ... }:
     {
       imports = with inputs.self.modules.nixos; [
@@ -19,7 +19,7 @@
 
       # Use stable version instead of latest like desktop
       # probably should not have it default? idk thats a later problem
-      boot.kernelPackages = lib.mkFdesktoporce pkgs.linuxPackages;
+      boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
 
       virtualisation = {
         podman.enable = lib.mkForce false;
@@ -31,7 +31,7 @@
       };
       environment.systemPackages = [ pkgs.docker-compose ];
 
-      zrawSwap.enable = true;
+      zramSwap.enable = true;
       services.smartd.enable = true;
 
       services.openssh.settings = {
