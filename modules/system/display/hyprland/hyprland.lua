@@ -1,5 +1,3 @@
--- Helloooo config
---
 -- TODO: Figure out how to split config for desktop
 hl.monitor({
     output = "DP-3",
@@ -172,7 +170,7 @@ hl.bind(mod .. " + return", hl.dsp.exec_cmd(terminal))
 -- Screenshots
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window -m active --clipboard-only"))
-hl.bind("Control_L + Print", hl.dsp.exec_cmd("hyprshot -m output -m active --clipboard-only"))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("hyprshot -m output -m active --clipboard-only"))
 
 -- Mouse
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

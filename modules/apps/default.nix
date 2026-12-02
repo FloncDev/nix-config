@@ -40,6 +40,7 @@
         discord
         # spotify
         anki
+        opencode
         {
           home.packages =
             with pkgs;
@@ -52,7 +53,8 @@
               obsidian
               qgis
               mpv
-              opencode
+              # opencode
+              # claude-code
             ]
             ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
               chromium

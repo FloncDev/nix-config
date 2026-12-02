@@ -1,7 +1,7 @@
 { ... }:
 {
   perSystem = { pkgs, ... }: {
-    formatter = pkgs.nixfmt-tree;
+    formatter = pkgs.nixfmt;
 
     devShells.default =
       let

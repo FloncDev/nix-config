@@ -9,10 +9,13 @@
         default
         boot
         disko
-        # TODO: uncomment once secrets are working
-        # tailscale
+        tailscale
 
         flonc
+        catppuccin
+
+        # Services:
+        ntfy
       ];
 
       networking.hostName = "denshi";

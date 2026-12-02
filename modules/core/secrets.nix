@@ -38,6 +38,9 @@
               "tailscale_auth_key" = { };
               "ipc_client_id" = { };
               "ipc_client_secret" = { };
+              "cloudflare_denshi" = { };
+              "ntfy_token" = { };
+              "ntfy_password_hash" = { };
             };
       };
     };

@@ -27,11 +27,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1785343952,
-        "narHash": "sha256-JJwt2V7UlvPeLKBkbIr7SMD1AYB988TMns/rjKzscSc=",
+        "lastModified": 1796236478,
+        "narHash": "sha256-VVaOiAs1BaXOOPNizSnvBCAvM4d6ueWAPc1wSSLD/y4=",
         "owner": "FloncDev",
         "repo": "discord-ipc-bridge",
-        "rev": "41202d631ebba8b43ebe3b5e027e599d01f2cbff",
+        "rev": "c27a6e107a1e9b2b73cb059c1ab14ad054e58d08",
         "type": "github"
       },
       "original": {
