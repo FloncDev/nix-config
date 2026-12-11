@@ -25,6 +25,7 @@
 
       environment.systemPackages = with pkgs; [
         raycast
+	devenv
       ];
 
       home-manager.sharedModules = with inputs.self.modules.homeManager; [
@@ -38,7 +39,7 @@
       imports = with inputs.self.modules.homeManager; [
         discord
         spotify
-        anki
+        # anki
         {
           home.packages =
             with pkgs;
@@ -46,9 +47,11 @@
               # Desktop applications go here
               firefox
               vscode
-              zed-editor
+              # zed-editor
               prismlauncher
               obsidian
+              anki-bin
+	      # qgis
             ]
             ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
               chromium

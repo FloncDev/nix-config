@@ -9,6 +9,13 @@
       default-apps
     ];
 
+    homebrew = {
+	enable = true;
+	brews = [
+	    "qt"
+	];
+    };
+
     networking.hostName = "darwin";
   };
 }

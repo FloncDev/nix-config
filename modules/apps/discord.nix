@@ -51,9 +51,9 @@
             betterRoleContext.enable = true;
             betterSessions.enable = true;
             biggerStreamPreview.enable = true;
-            BlurNSFW.enable = true;
+            blurNsfw.enable = true;
             callTimer.enable = true;
-            ClearURLs.enable = true;
+            clearUrls.enable = true;
             consoleShortcuts.enable = true;
             copyFileContents.enable = true;
             dontRoundMyTimestamps.enable = true;
@@ -81,7 +81,7 @@
             # noScreensharePreview.enable = true;
             notificationVolume.enable = true;
             noUnblockToJump.enable = true;
-            OnePingPerDM.enable = true;
+            onePingPerDm.enable = true;
             openInApp.enable = true;
             platformIndicators.enable = true;
             previewMessage.enable = true;
