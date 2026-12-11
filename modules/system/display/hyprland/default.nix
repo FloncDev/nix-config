@@ -34,7 +34,6 @@
         mako
         # hyprpaper -- currently just running with a black wallpaper
         waybar
-        update-check
       ];
 
       xdg.configFile."hypr/hyprland.lua".source =
