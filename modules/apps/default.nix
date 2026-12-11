@@ -25,6 +25,7 @@
 
       environment.systemPackages = with pkgs; [
         raycast
+        devenv
       ];
 
       home-manager.sharedModules = with inputs.self.modules.homeManager; [
@@ -50,8 +51,10 @@
               zed-editor
               prismlauncher
               obsidian
-              qgis
               mpv
+            ]
+            ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+              qgis
             ]
             ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
               chromium

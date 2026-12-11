@@ -44,7 +44,7 @@
         };
 
       darwin.flonc = {
-        # ...
+        nix.settings.trusted-users = [ "flonc" ];
       };
 
       homeManager.flonc = { pkgs, ... }: {
