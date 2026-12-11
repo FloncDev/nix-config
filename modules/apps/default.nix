@@ -5,12 +5,11 @@
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.nixos; [
-        # Imports go here
-        # TODO: Steam
         nord
         wakatime
         headsetcontrol
         distrobox
+        anki
       ];
 
       home-manager.sharedModules = with inputs.self.modules.homeManager; [
@@ -53,15 +52,20 @@
               obsidian
               qgis
               mpv
-              # opencode
-              # claude-code
             ]
             ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
               chromium
               lunar-client
               pavucontrol
               easyeffects
-              multiviewer-for-f1
+              # TODO: drop the override once nixpkgs catches up
+              (multiviewer-for-f1.overrideAttrs (_: rec {
+                version = "2.18.0";
+                src = fetchurl {
+                  url = "https://releases.multiviewer.app/v/${version}/1/MT9RJ4UDEUWKClJTpoCwJiLc5qN5kisi/multiviewer_${version}_amd64.deb";
+                  hash = "sha256-E8taLBIANpi7oVKBvpV84UQgw81/44LtgYTVIzCsjc8=";
+                };
+              }))
               cider-2
             ];
         }

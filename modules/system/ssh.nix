@@ -2,26 +2,34 @@
 {
   flake.modules.nixos.ssh = {
     services = {
-      openssh.enable = true;
+      openssh = {
+        enable = true;
+        openFirewall = false; # Keep port 22 closed
+        settings = {
+          PasswordAuthentication = false;
+          KbdInteractiveAuthentication = false;
+        };
+      };
       # SSH Should hopefully never be exposed, but just in case ;)
       fail2ban.enable = true;
     };
 
-    # TODO: Add ssh public keys of my machines
-
     programs.ssh = {
-      # TODO: Better naming scheme for local vs tailscale
       extraConfig = "
-        Host localdesktop
+        Host desktop-lan
           HostName 192.168.0.2
           User flonc
 
-        Host localdenshi
+        Host denshi-lan
           HostName 192.168.0.3
           User flonc
 
-        Host localhome
+        Host home-lan
           HostName 192.168.0.4
+          User flonc
+
+        Host pi-lan
+          HostName 192.168.0.5
           User flonc
       ";
     };

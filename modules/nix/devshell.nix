@@ -12,6 +12,7 @@
           nil
           nixfmt
           nixd
+          deploy-rs
         ];
       };
   };

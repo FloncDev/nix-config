@@ -11,15 +11,15 @@
         dedicatedServer.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;
         protontricks.enable = true;
+        extraCompatPackages = with pkgs; [
+          proton-ge-bin
+        ];
       };
 
       programs.gamescope.enable = true;
 
       environment.systemPackages = with pkgs; [
-        protonup-qt
-        # TODO: Try out protonplus instead and pick the better option
-        protonplus
-
+        # protonplus
         umu-launcher
       ];
     };

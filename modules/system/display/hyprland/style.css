@@ -73,3 +73,11 @@ window#waybar.empty {
 #memory.critical {
     color: #f38ba8;
 }
+
+#custom-updates.warning {
+    color: #fab387;
+}
+
+#custom-updates.critical {
+    color: #f38ba8;
+}

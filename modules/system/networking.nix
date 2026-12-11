@@ -9,11 +9,9 @@
         "1.1.1.1"
       ];
 
-      # TODO: Have no ports open and use tailscale
-      # Also need some sort of backup for if tailscale is down
       firewall = {
         enable = true;
-        allowedTCPPorts = [ 22 ];
+        allowedTCPPorts = [ ];
         allowedUDPPorts = [ ];
       };
 

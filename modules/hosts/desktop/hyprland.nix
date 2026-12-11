@@ -17,11 +17,8 @@
 
         workspace = [
           "1, monitor:DP-3"
-          # TODO: Make games go to this workspace
           "name:games, monitor:DP-1, shadow:false, decorate:false, rounding:false, border:false, gapsout:0"
         ];
-
-        # TODO: Some more of these
       };
     };
 

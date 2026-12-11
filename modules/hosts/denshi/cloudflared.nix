@@ -11,6 +11,7 @@
           # cloudflared tunnel route dns denshi <...>.flonc.dev
           ingress = {
             "ntfy.flonc.dev" = "http://localhost:2586";
+            "home.flonc.dev" = "http://localhost:8123";
           };
         };
       };

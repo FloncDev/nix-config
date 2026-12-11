@@ -9,6 +9,8 @@
         openFirewall = true;
       };
 
+      networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
       # Prevent systemd from waiting for network online
       systemd.network.wait-online.enable = false;
     };

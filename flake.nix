@@ -5,6 +5,14 @@
 
   inputs = {
     catppuccin.url = "github:catppuccin/nix";
+    cloudflare-skills = {
+      url = "github:cloudflare/skills";
+      flake = false;
+    };
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     discord-ipc = {
       url = "github:FloncDev/discord-ipc-bridge";
       inputs.nixpkgs.follows = "nixpkgs";

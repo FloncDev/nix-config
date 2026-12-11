@@ -39,7 +39,7 @@
         }:
         let
           pname = "nordvpn";
-          version = "5.2.0";
+          version = "6.1.1";
 
           nordVPNBase = stdenv.mkDerivation {
             inherit pname version;
@@ -47,7 +47,7 @@
             src = fetchurl {
               url = "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_${version}_amd64.deb";
               # "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_4.2.3_amd64.deb"
-              hash = "sha256-mFBwH1iedC5NksQ+7h8hiCYt23H0DlRT06KteVA9uJs=";
+              hash = "sha256-ZzV4L4Tts3b97gFFCmQW3Zo81WRcQyB9QkQu/EpcBN4=";
             };
 
             buildInputs = [
@@ -147,7 +147,6 @@
       # };
 
       # config = mkIf config.flonc.services.custom.nordvpn.enable {
-      # TODO: make sure this works
       networking.firewall.checkReversePath = "loose";
 
       environment.systemPackages = [ nordVpnPkg ];

@@ -14,7 +14,6 @@
         };
       };
 
-      # TODO: Look into lorri or alternatives
       programs.direnv = {
         enable = true;
         enableFishIntegration = true;

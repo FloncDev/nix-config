@@ -5,7 +5,6 @@
   ...
 }:
 {
-  # TODO: Make package groups
   flake.modules = lib.mkMerge [
     (self.factory.user "flonc" true)
     {
@@ -60,11 +59,27 @@
           settings = {
             user.name = "FloncDev";
             user.email = "37045958+FloncDev@users.noreply.github.com";
+
+            credential."https://gitlab.cs.man.ac.uk" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+              helper = [
+                ""
+                "${pkgs.gitFull}/bin/git-credential-libsecret"
+              ];
+              username = "q85610ab";
+            };
           };
 
-          # TODO: Figure out what to do with GPG key
-          # TODO Have GPG key saved with nix config, also this will need to change per-device
-          # signing.key = "C4BB780AFDE394ED";
+          # Uni identity (real name + uni email) stays in an unmanaged file.
+          includes = [
+            {
+              condition = "gitdir:~/Uni/";
+              path = "~/Uni/.gitconfig";
+            }
+          ];
+
+          signing.format = "ssh";
+          signing.key = "~/.ssh/id_ed25519.pub";
+          signing.signByDefault = true;
         };
 
         xdg.mimeApps = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
@@ -80,6 +95,12 @@
       };
     }
   ];
+
+  flake.lib.sshKeys = {
+    desktop = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKh6NzCQwbsTAkCSXplSc1eiMZHcKNv63QUfqGOyknkV flonc@nixos";
+    # TODO: Add when I update the darwin config
+    # darwin = "";
+  };
 
   flake.homeConfigurations = inputs.self.lib.mkHomeManager "x86_64-linux" "flonc";
 }

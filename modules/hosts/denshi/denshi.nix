@@ -14,8 +14,10 @@
         flonc
         catppuccin
 
-        # Services:
+        # Services
         ntfy
+        glance
+        home-assistant
       ];
 
       networking.hostName = "denshi";
@@ -37,17 +39,8 @@
       zramSwap.enable = true;
       services.smartd.enable = true;
 
-      services.openssh.settings = {
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-      };
-
-      users.users.flonc.openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKh6NzCQwbsTAkCSXplSc1eiMZHcKNv63QUfqGOyknkV flonc@nixos"
-      ];
-      users.users.root.openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKh6NzCQwbsTAkCSXplSc1eiMZHcKNv63QUfqGOyknkV flonc@nixos"
-      ];
+      users.users.flonc.openssh.authorizedKeys.keys = builtins.attrValues inputs.self.lib.sshKeys;
+      users.users.root.openssh.authorizedKeys.keys = builtins.attrValues inputs.self.lib.sshKeys;
 
       sops.age.sshKeyPaths = lib.mkForce [ ];
       sops.gnupg.sshKeyPaths = lib.mkForce [ ];

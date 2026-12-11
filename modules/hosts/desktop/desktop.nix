@@ -25,6 +25,7 @@
         steam
         flatpak
         discord-ipc-bridge
+        ha-lights
       ];
 
       boot.kernelParams = [
@@ -46,5 +47,15 @@
       ];
 
       networking.hostName = "desktop";
+
+      services.openssh.settings = {
+        PasswordAuthentication = lib.mkForce true;
+        KbdInteractiveAuthentication = lib.mkForce true;
+      };
+
+      networking.interfaces.eth0.wakeOnLan.enable = true;
+
+      # Build aarch64 systems (the raspi) on machine through emulator
+      boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
     };
 }

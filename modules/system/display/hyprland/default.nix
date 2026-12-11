@@ -34,6 +34,7 @@
         mako
         # hyprpaper -- currently just running with a black wallpaper
         waybar
+        update-check
       ];
 
       xdg.configFile."hypr/hyprland.lua".source =
@@ -47,12 +48,12 @@
 
       services.playerctld.enable = true;
 
+      # TODO: Nice rofi config :)
+      programs.rofi.enable = true;
+
       home.packages = with pkgs; [
-        # TODO: Nice rofi config :)
-        rofi
         hyprshot
         playerctl
       ];
-
     };
 }

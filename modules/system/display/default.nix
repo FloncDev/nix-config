@@ -10,7 +10,6 @@
           alsa.enable = true;
           alsa.support32Bit = true;
           pulse.enable = true;
-          # TODO: Check why false and what jack does
           jack.enable = false;
           wireplumber.enable = true;
         };

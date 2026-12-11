@@ -41,6 +41,7 @@
               "cloudflare_denshi" = { };
               "ntfy_token" = { };
               "ntfy_password_hash" = { };
+              "ha_key" = { };
             };
       };
     };
